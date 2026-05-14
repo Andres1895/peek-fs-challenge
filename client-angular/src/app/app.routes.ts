@@ -1,8 +1,18 @@
 import { Routes } from '@angular/router';
-import { CalendarComponent } from './components/calendar/calendar.component';
 
 export const routes: Routes = [
-  { path: '', component: CalendarComponent },
-  { path: '**', redirectTo: '' }
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+  },
+  {
+    path: 'calendar',
+    loadComponent: () => import('./components/calendar/calendar.component').then(m => m.CalendarComponent)
+  },
+  {
+    path: 'events/:id/bookings',
+    loadComponent: () => import('./components/booking-management/booking-management.component').then(m => m.BookingManagementComponent)
+  },
+  { path: '**', redirectTo: 'dashboard' }
 ];
-

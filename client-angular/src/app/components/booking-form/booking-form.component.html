@@ -1,0 +1,53 @@
+<div class="booking-form">
+  <h3>New Booking</h3>
+  <p class="seats-info">
+    <span [class]="availableSeats === 0 ? 'seats-full' : availableSeats <= event.capacity * 0.5 ? 'seats-limited' : 'seats-available'">
+      {{ availableSeats }} seat{{ availableSeats !== 1 ? 's' : '' }} remaining
+    </span>
+    <span *ngIf="availableSeats === 0" class="waitlist-notice"> — booking will be added to waitlist</span>
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-row">
+      <div class="field">
+        <label>First Name</label>
+        <input formControlName="firstName" type="text" placeholder="First name" />
+        <span class="field-error" *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid">Required</span>
+      </div>
+      <div class="field">
+        <label>Last Name</label>
+        <input formControlName="lastName" type="text" placeholder="Last name" />
+        <span class="field-error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.invalid">Required</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input formControlName="customerEmail" type="email" placeholder="guest@example.com" />
+      <span class="field-error" *ngIf="form.get('customerEmail')?.touched && form.get('customerEmail')?.invalid">Valid email required</span>
+    </div>
+
+    <div class="field">
+      <label>Participants</label>
+      <input formControlName="participantCount" type="number" min="1" />
+      <span class="field-error" *ngIf="form.get('participantCount')?.touched && form.get('participantCount')?.invalid">Minimum 1</span>
+    </div>
+
+    <div class="field">
+      <label>Notes <span class="optional">(optional)</span></label>
+      <textarea formControlName="notes" rows="2" placeholder="Any special requests..."></textarea>
+    </div>
+
+    <button type="submit" [disabled]="submitting" class="btn btn-primary">
+      {{ submitting ? 'Booking...' : 'Book Now' }}
+    </button>
+  </form>
+
+  <div *ngIf="result" class="booking-result" [class.confirmed]="result.status === 'CONFIRMED'" [class.waitlisted]="result.status === 'WAITLISTED'">
+    <strong *ngIf="result.status === 'CONFIRMED'">Booking confirmed!</strong>
+    <strong *ngIf="result.status === 'WAITLISTED'">Added to waitlist</strong>
+    <p *ngIf="result.status === 'WAITLISTED'">We'll confirm your spot if one opens up.</p>
+  </div>
+
+  <div *ngIf="error" class="booking-error">{{ error }}</div>
+</div>

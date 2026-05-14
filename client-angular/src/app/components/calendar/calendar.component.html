@@ -9,19 +9,16 @@
   </div>
 
   <div *ngIf="loading" class="loading">Loading events...</div>
-  
   <div *ngIf="error" class="error">{{ error }}</div>
 
   <div *ngIf="!loading && !error" class="calendar-grid">
     <div class="time-column">
-      <div class="hour-label" *ngFor="let hour of hours">
-        {{ formatHour(hour) }}
-      </div>
+      <div class="hour-label" *ngFor="let hour of hours">{{ formatHour(hour) }}</div>
     </div>
-    
+
     <div class="events-column">
       <div class="hour-row" *ngFor="let hour of hours"></div>
-      
+
       <div
         class="event-block"
         *ngFor="let event of events"
@@ -31,6 +28,7 @@
       >
         <div class="event-title">{{ event.title }}</div>
         <div class="event-time">{{ formatEventTime(event) }} ({{ event.duration }} min)</div>
+        <span class="capacity-dot" [class]="capacityClass(event)">{{ capacityLabel(event) }}</span>
       </div>
     </div>
   </div>
@@ -39,4 +37,3 @@
     No events scheduled for this day.
   </div>
 </div>
-

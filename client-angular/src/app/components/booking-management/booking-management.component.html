@@ -1,0 +1,93 @@
+<div class="management-container container">
+  <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && event">
+    <!-- At-a-glance header -->
+    <div class="event-header">
+      <div class="event-header__main">
+        <h2>{{ event.title }}</h2>
+        <span class="event-datetime">{{ formatDateTime(event.start) }}</span>
+      </div>
+      <div class="event-header__stats">
+        <div class="stat">
+          <span class="stat__label">Occupancy</span>
+          <span class="stat__value">{{ occupancyLabel }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Available</span>
+          <span class="stat__value" [class.seats-full]="event.availableSeats === 0">{{ event.availableSeats }} seats</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Waitlisted</span>
+          <span class="stat__value">{{ event.waitlistedCount }} guests</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Price</span>
+          <span class="stat__value">${{ event.pricePerPerson }} / person</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking form -->
+    <app-booking-form [event]="event" (bookingCreated)="onBookingCreated()"></app-booking-form>
+
+    <!-- Confirmed bookings -->
+    <section class="bookings-section">
+      <h3>Confirmed Bookings</h3>
+      <p *ngIf="confirmed.length === 0" class="empty">No bookings yet.</p>
+      <table *ngIf="confirmed.length > 0" class="bookings-table">
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th>Email</th>
+            <th>Participants</th>
+            <th>Booked On</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of confirmed" [class.cancelled]="b.status === 'CANCELLED'">
+            <td>{{ b.firstName }} {{ b.lastName }}</td>
+            <td>{{ b.customerEmail }}</td>
+            <td>{{ b.participantCount }}</td>
+            <td>{{ b.createdAt | date:'short' }}</td>
+            <td><span class="badge" [class]="'badge--' + b.status.toLowerCase()">{{ b.status }}</span></td>
+            <td>
+              <button *ngIf="b.status === 'CONFIRMED'" class="btn-cancel" (click)="cancel(b.id)">Cancel</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Waitlisted bookings -->
+    <section class="bookings-section">
+      <h3>Waitlist</h3>
+      <p *ngIf="waitlisted.length === 0" class="empty">No waitlisted guests.</p>
+      <table *ngIf="waitlisted.length > 0" class="bookings-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Guest</th>
+            <th>Email</th>
+            <th>Participants</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of waitlisted; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ b.firstName }} {{ b.lastName }}</td>
+            <td>{{ b.customerEmail }}</td>
+            <td>{{ b.participantCount }}</td>
+            <td>{{ b.createdAt | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </ng-container>
+</div>

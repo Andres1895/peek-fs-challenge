@@ -97,6 +97,19 @@
   opacity: 0.9;
 }
 
+.capacity-dot {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  &.cap-green  { background: rgba(255,255,255,0.3); color: white; }
+  &.cap-yellow { background: #fef08a; color: #713f12; }
+  &.cap-red    { background: #fca5a5; color: #7f1d1d; }
+}
+
 .loading, .error, .no-events {
   text-align: center;
   padding: 2rem;

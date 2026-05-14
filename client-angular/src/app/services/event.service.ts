@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Event, Booking, CreateBookingRequest } from '../models/event.model';
+import { Booking, CreateBookingRequest, DashboardResponse, Event } from '../models/event.model';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -28,7 +28,15 @@ export class EventService {
     return this.http.get<Booking[]>(`${this.apiUrl}/bookings/event/${eventId}`);
   }
 
-  // Candidate TODO: Implement createBooking method
-  // This should POST to the booking endpoint once it's implemented on the server
-}
+  createBooking(request: CreateBookingRequest): Observable<Booking> {
+    return this.http.post<Booking>(`${this.apiUrl}/bookings`, request);
+  }
 
+  cancelBooking(bookingId: number): Observable<Booking> {
+    return this.http.patch<Booking>(`${this.apiUrl}/bookings/${bookingId}/cancel`, {});
+  }
+
+  getDashboard(): Observable<DashboardResponse> {
+    return this.http.get<DashboardResponse>(`${this.apiUrl}/dashboard/today`);
+  }
+}

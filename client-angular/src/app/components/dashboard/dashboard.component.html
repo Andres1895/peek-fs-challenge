@@ -1,0 +1,53 @@
+<div class="dashboard-container container">
+  <h2>Today's Overview</h2>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && dashboard">
+    <p class="dashboard-date">{{ dashboard.date | date:'fullDate' }}</p>
+
+    <!-- Summary cards -->
+    <div class="summary-cards">
+      <div class="card">
+        <span class="card__label">Events Today</span>
+        <span class="card__value">{{ dashboard.totalEvents }}</span>
+      </div>
+      <div class="card">
+        <span class="card__label">Confirmed Guests</span>
+        <span class="card__value">{{ dashboard.confirmedParticipants }}</span>
+      </div>
+      <div class="card">
+        <span class="card__label">Available Seats</span>
+        <span class="card__value">{{ dashboard.availableSeats }}</span>
+      </div>
+      <div class="card">
+        <span class="card__label">Waitlisted</span>
+        <span class="card__value">{{ dashboard.waitlistedCount }}</span>
+      </div>
+    </div>
+
+    <!-- Event list -->
+    <div class="events-list">
+      <p *ngIf="dashboard.events.length === 0" class="empty">No events scheduled today.</p>
+
+      <a *ngFor="let event of dashboard.events"
+         [routerLink]="['/events', event.id, 'bookings']"
+         class="event-row">
+        <div class="event-row__time">{{ formatTime(event.start) }}</div>
+        <div class="event-row__info">
+          <span class="event-row__title">{{ event.title }}</span>
+          <span class="event-row__occupancy">{{ event.confirmedParticipants }} / {{ event.capacity }}</span>
+        </div>
+        <div class="event-row__badge">
+          <span class="capacity-badge" [class]="'capacity-badge--' + capacityStatus(event)">
+            {{ event.availableSeats === 0 ? 'Full' : event.availableSeats <= event.capacity * 0.5 ? 'Limited' : 'Available' }}
+          </span>
+        </div>
+        <div class="event-row__waitlist" *ngIf="event.waitlistedCount > 0">
+          {{ event.waitlistedCount }} waitlisted
+        </div>
+      </a>
+    </div>
+  </ng-container>
+</div>
