@@ -2,6 +2,8 @@ package com.peek.challenge.config;
 
 import com.peek.challenge.model.Event;
 import com.peek.challenge.repository.EventRepository;
+
+import java.math.BigDecimal;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
@@ -64,6 +66,8 @@ public class DataSeeder implements CommandLineRunner {
                             .title("Wine tour")
                             .start(LocalDateTime.of(eventDate, time))
                             .duration(60)
+                            .capacity(12)
+                            .pricePerPerson(new BigDecimal("75.00"))
                             .build();
                     events.add(event);
                 }

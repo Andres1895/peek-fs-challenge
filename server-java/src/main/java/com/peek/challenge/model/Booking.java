@@ -2,6 +2,8 @@ package com.peek.challenge.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -30,6 +32,24 @@ public class Booking {
     @NotBlank(message = "Last name is required")
     @Column(name = "last_name", nullable = false)
     private String lastName;
+
+    @NotNull(message = "Participant count is required")
+    @Min(value = 1, message = "At least 1 participant required")
+    @Column(name = "participant_count", nullable = false)
+    private Integer participantCount;
+
+    @NotBlank(message = "Customer email is required")
+    @Email(message = "Must be a valid email")
+    @Column(name = "customer_email", nullable = false)
+    private String customerEmail;
+
+    @Column
+    private String notes;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private BookingStatus status;
 
     @NotNull(message = "Event is required")
     @ManyToOne(fetch = FetchType.LAZY)
